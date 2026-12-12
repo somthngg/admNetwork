@@ -1,0 +1,91 @@
+{
+  "uid": "nc-logs",
+  "title": "Nextcloud · Журнал",
+  "schemaVersion": 40,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Loki / События Nextcloud",
+      "datasource": {
+        "type": "loki",
+        "uid": "lokilab"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "lokilab"
+          },
+          "refId": "A",
+          "queryType": "range",
+          "editorMode": "code",
+          "expr": "{job=\"nextcloud_logs\"} | json | line_format \"{{.app}} | {{.message}}\"",
+          "maxLines": 150
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 15
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "Время",
+            "desc": true
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "wrapText": true
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Время"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 225
+                }
+              ]
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "labels": true,
+              "tsNs": true,
+              "id": true,
+              "TimeNs": true
+            },
+            "renameByName": {
+              "Time": "Время",
+              "Line": "Сообщение"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "Nextcloud"
+  ],
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "uid": "nc-state",
+  "title": "Nextcloud · Состояние",
+  "schemaVersion": 40,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Zabbix / Режим обслуживания",
+      "datasource": {
+        "type": "alexanderzobnin-zabbix-datasource",
+        "uid": "zbxlab"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "alexanderzobnin-zabbix-datasource",
+            "uid": "zbxlab"
+          },
+          "refId": "A",
+          "queryType": "2",
+          "functions": [],
+          "options": {
+            "useTrends": "default"
+          },
+          "textFilter": "",
+          "group": {
+            "filter": "Applications"
+          },
+          "host": {
+            "filter": "nextcloud"
+          },
+          "item": {
+            "filter": "Nextcloud: ping service"
+          },
+          "application": {
+            "filter": ""
+          },
+          "itemTag": {
+            "filter": ""
+          },
+          "macro": {
+            "filter": ""
+          },
+          "trigger": {
+            "filter": ""
+          },
+          "tags": {
+            "filter": ""
+          },
+          "proxy": {
+            "filter": ""
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 15
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^(?!Time$).+/"
+        },
+        "textMode": "value",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "healthy": {
+                  "text": "healthy",
+                  "color": "green",
+                  "index": 0
+                },
+                "unhealthy": {
+                  "text": "unhealthy",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "tags": [
+    "Nextcloud"
+  ],
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  }
+}
