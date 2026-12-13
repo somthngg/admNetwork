@@ -2,7 +2,7 @@
 
 Вариант А. Локальная фотогалерея «Атлас - Семь чудес света».
 
-[Отчёт в PDF](Lab3.pdf) · [Отчёт в Word](Lab3.docx)
+[Отчёт в PDF](lab3.pdf) · [Отчёт в Word](lab3.docx)
 
 ## Запуск на macOS с Apple Silicon
 

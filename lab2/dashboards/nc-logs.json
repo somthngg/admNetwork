@@ -44,23 +44,22 @@
         "defaults": {
           "custom": {
             "wrapText": true
-          },
-          "overrides": [
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "Время"
-              },
-              "properties": [
-                {
-                  "id": "custom.width",
-                  "value": 225
-                }
-              ]
-            }
-          ]
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Время"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 225
+              }
+            ]
+          }
+        ]
       },
       "transformations": [
         {
