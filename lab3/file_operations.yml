@@ -1,0 +1,41 @@
+- name: Работа с временным файлом
+  hosts: my_servers
+  gather_facts: false
+  tasks:
+    - name: Создать уникальный временный файл
+      ansible.builtin.tempfile:
+        suffix: .txt
+      register: demo
+    - block:
+        - name: Записать исходный текст
+          ansible.builtin.copy:
+            dest: "{{ demo.path }}"
+            content: Привет
+        - name: Прочитать файл
+          ansible.builtin.slurp:
+            src: "{{ demo.path }}"
+          register: before
+        - name: Изменить содержимое
+          ansible.builtin.copy:
+            dest: "{{ demo.path }}"
+            content: Пока
+        - name: Прочитать изменённый текст
+          ansible.builtin.slurp:
+            src: "{{ demo.path }}"
+          register: after
+        - name: Проверить оба значения
+          ansible.builtin.assert:
+            that:
+              - before.content | b64decode == 'Привет'
+              - after.content | b64decode == 'Пока'
+            success_msg: "{{ before.content | b64decode }} → {{ after.content | b64decode }}"
+      always:
+        - name: Удалить временный файл
+          ansible.builtin.file:
+            path: "{{ demo.path }}"
+            state: absent
+    - name: Проверить удаление
+      ansible.builtin.stat:
+        path: "{{ demo.path }}"
+      register: result
+      failed_when: result.stat.exists

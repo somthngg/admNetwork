@@ -1,0 +1,35 @@
+- name: Проверить установку Caddy
+  ansible.builtin.stat:
+    path: /opt/homebrew/bin/caddy
+  register: binary
+- community.general.homebrew:
+    name: caddy
+    state: present
+  when: not binary.stat.exists
+- name: Создать каталог
+  file:
+    path: "{{ base }}/site"
+    state: directory
+    mode: '0700'
+- name: Разместить галерею
+  copy:
+    src: files/
+    dest: "{{ base }}/site/"
+- name: Настроить сервер
+  template:
+    src: Caddyfile.j2
+    dest: "{{ base }}/Caddyfile"
+- name: Запустить или обновить Caddy
+  shell: |
+    set -e
+    cd "{{ base }}"
+    caddy validate --config Caddyfile
+    if curl -fsS http://127.0.0.1:22039/config/ | grep -q 'wonders/site'; then
+      caddy reload --config Caddyfile --address 127.0.0.1:22039
+    else
+      caddy start --config Caddyfile >server.log 2>&1
+    fi
+  environment:
+    XDG_DATA_HOME: "{{ base }}/data"
+    XDG_CONFIG_HOME: "{{ base }}/config"
+    PATH: /opt/homebrew/bin:/usr/bin:/bin

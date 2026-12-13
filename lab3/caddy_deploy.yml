@@ -1,0 +1,6 @@
+- hosts: my_servers
+  gather_facts: false
+  vars:
+    base: "{{ playbook_dir }}/../../work/wonders"
+    domain: localhost
+  roles: [caddy_deploy]

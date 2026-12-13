@@ -1,0 +1,23 @@
+{
+ admin 127.0.0.1:22039
+ skip_install_trust
+ auto_https disable_redirects
+}
+(gallery) {
+ bind 127.0.0.1 ::1
+ root * "{{ base }}/site"
+ header X-Lab-Task "2a"
+ encode gzip
+ file_server
+ log {
+  output file "{{ base }}/access.log"
+  format json
+ }
+}
+http://{{ domain }}:8085 {
+ import gallery
+}
+https://{{ domain }}:8443 {
+ tls internal
+ import gallery
+}
